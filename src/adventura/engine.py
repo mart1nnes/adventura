@@ -17,10 +17,12 @@ class Engine:
             if verb == "help":
                 print()
                 print("!!!!!!!!!!!! HELP !!!!!!!!!!!!!!!!!!!!")
-                print("Do inej miestnosti sa presunieš príkazom go vychod, samotným smerom vychod alebo jeho prvým písmenom v.")
+                print("Do inej miestnosti sa presunieš príkazom go vychod, samotným smerom vychod alebo jeho prvým písmenom v. Hru ukončíš príkazom exit.")
                 print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1!!!")
             elif verb == "go":
                 self._hra.go(noun)
+            elif verb == "exit":
+                return "exit"
             else:
                 exits = self._hra.active_room().exits
                 if verb in exits:
@@ -70,12 +72,21 @@ class Engine:
         while True:
             self.describe()
             game_over_msg = self._hra.game_over()
+            if not game_over_msg:
+                should_quit = self.action()
+                if should_quit == "exit":
+                    print(self._outro)
+                    break
+                if should_quit:
+                    game_over_msg = "Vzdal si to skôr ako si stihol nájsť poklad!"
+
             if game_over_msg:
                 self.game_over(game_over_msg)
-                break
-            should_quit = self.action()
-            if should_quit:
-                self.game_over("Vzdal si to skôr ako si stihol nájsť poklad!")
+                answer = input("Chceš začať novú hru? (áno/nie): ").strip().lower()
+                if answer in ("áno", "ano", "a", "yes", "y"):
+                    self._hra.reset()
+                    self.intro()
+                    continue
                 break
 
 

@@ -6,6 +6,7 @@ class Hra:
     def __init__(self, player, rooms):
         self._player = player
         self._rooms = rooms
+        self._start_room_id = player.room_id
 
     @classmethod
     def from_dict(cls, data):
@@ -19,6 +20,9 @@ class Hra:
     def game_over(self):
         room = self.active_room()
         return room.game_over
+
+    def reset(self):
+        self.player.room_id = self._start_room_id
 
     def go(self, direction):
         room = self.active_room()
